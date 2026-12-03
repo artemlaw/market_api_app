@@ -953,7 +953,7 @@ if __name__ == '__main__':
     # ya = get_prices_dict(ym_client, campaign_id)
     # print(ya)
 
-    oz = get_oz_profitability('20-10-2026', '21-10-2026', plan_margin=28.0, price_cost_name='Цена основная')
+    oz = get_oz_profitability('03-12-2026', '03-12-2026', plan_margin=28.0, price_cost_name='Цена основная')
     # oz = get_oz_desired_prices(plan_margin=28.0)
     print(oz)
 
