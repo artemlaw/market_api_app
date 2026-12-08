@@ -355,7 +355,7 @@ def get_oz_profitability(from_date: str, to_date: str, plan_margin: float = 28.0
             # 'fbs_direct_flow_trans_max_amount': prod.get('commissions', {}).get('fbs_direct_flow_trans_max_amount', 0),
             # Применение логистики кластера МСК -ЕКБ
             'fbs_direct_flow_trans_max_amount': get_logistic_msk_ekb(
-                float(prod.get('price', {}).get('price', '0.0000')), prod.get('volume_weight', 0.0)),
+                float(prod.get('price', {}).get('price', '0.0000')), prod.get('volume_liters', 0.01)),
             'fbs_direct_flow_trans_min_amount': prod.get('commissions', {}).get('fbs_direct_flow_trans_min_amount', 0),
             'fbs_first_mile_max_amount': prod.get('commissions', {}).get('fbs_first_mile_max_amount', 0),
             'fbs_first_mile_min_amount': prod.get('commissions', {}).get('fbs_first_mile_min_amount', 0),

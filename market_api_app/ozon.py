@@ -75,7 +75,14 @@ class Ozon(ApiBase):
             if result_json and result_json.get("result"):
                 products_ = result_json.get("result", {}).get("items", [])
                 products_ids = [product['product_id'] for product in products_ if not product['archived']]
-                products_info = self.get_prices(product_id=products_ids)
+                products_prices = self.get_prices(product_id=products_ids)
+                attributes_by_ids = self.get_attributes(product_id=products_ids)
+
+                products_info = [
+                    {**item, **attributes_by_ids.get(item["product_id"], {})}
+                    for item in products_prices
+                ]
+
                 offers_list += products_info
                 if result_json.get("result", {}).get("total", 0) < total:
                     break
@@ -152,3 +159,35 @@ class Ozon(ApiBase):
             if not result_json.get("has_next", False):
                 break
         return postings_list
+
+    def get_attributes(self, product_id: list) -> dict:
+        logger.info(f"Получение описания характеристик товаров")
+        url = self.host + "v4/product/info/attributes"
+        data = {
+            "filter": {
+                "product_id": product_id,
+                "visibility": "ALL"
+            },
+            "limit": 1000,
+            "sort_dir": "ASC"
+        }
+        result = self.post(url, data)
+        if not result:
+            logger.error('Не удалось получить описания характеристик товаров.')
+            return {}
+        attributes_json = result.json() if result else {}
+        products_attributes = attributes_json.get("result") or []
+        fields = (
+            "height", "depth", "width",
+            "dimension_unit", "weight", "weight_unit",
+        )
+
+        return {
+            item["id"]: {
+                **{field: item[field] for field in fields if field in item},
+                "volume_liters": round(max(0.01,
+                                     (item.get("height", 0) * item.get("depth", 0) * item.get("width", 0) / 1000000)
+                                     ),3)
+            }
+            for item in products_attributes
+        }
