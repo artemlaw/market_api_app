@@ -248,7 +248,8 @@ def get_oz_desired_prices(plan_margin: float = 28.0, price_cost_name: str = "Ц�
             'fbs_deliv_to_customer_amount': prod.get('commissions', {}).get('fbs_deliv_to_customer_amount', 0.0),
             # 'fbs_direct_flow_trans_max_amount': prod.get('commissions', {}).get('fbs_direct_flow_trans_max_amount', 0),
             # Применение логистики кластера МСК -ЕКБ
-            'fbs_direct_flow_trans_max_amount': get_logistic_msk_ekb(float(prod.get('price', {}).get('price', '0.0000')), prod.get('volume_weight', 0.0)),
+            'fbs_direct_flow_trans_max_amount': get_logistic_msk_ekb(
+                float(prod.get('price', {}).get('price', '0.0000')), prod.get('volume_liters', 0.01)),
             'fbs_direct_flow_trans_min_amount': prod.get('commissions', {}).get('fbs_direct_flow_trans_min_amount', 0),
             'fbs_first_mile_max_amount': prod.get('commissions', {}).get('fbs_first_mile_max_amount', 0),
             'fbs_first_mile_min_amount': prod.get('commissions', {}).get('fbs_first_mile_min_amount', 0),
@@ -953,8 +954,8 @@ if __name__ == '__main__':
     # ya = get_prices_dict(ym_client, campaign_id)
     # print(ya)
 
-    oz = get_oz_profitability('03-12-2026', '03-12-2026', plan_margin=28.0, price_cost_name='Цена основная')
-    # oz = get_oz_desired_prices(plan_margin=28.0)
+    # oz = get_oz_profitability('03-12-2026', '03-12-2026', plan_margin=28.0, price_cost_name='Цена основная')
+    oz = get_oz_desired_prices(plan_margin=28.0)
     print(oz)
 
     # wb_orders = get_wb_profitability('2026-08-14', '2026-08-14', plan_margin=28.0, acquiring=2.0,
