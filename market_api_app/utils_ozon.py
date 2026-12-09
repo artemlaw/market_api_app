@@ -12,7 +12,7 @@ logger = logging.getLogger('Ozon Utils')
     * Логистика - calculate_logistic_cost
     * Последняя миля - calculate_last_mile_cost
 '''
-SORTING = 20.0  # Стоимость обработки, зависит от склада сдачи, ₽
+SORTING = 10.0  # Стоимость обработки, зависит от склада сдачи, ₽
 LAST_MILE_PERCENT = 5.5  # Последняя миля, %
 LAST_MILE_MAX = 500.0
 ACQUIRING_PERCENT = 1.0  # Эквайринг, %
